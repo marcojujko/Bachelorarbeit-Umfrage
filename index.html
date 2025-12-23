@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Bitte warten…</title>
+  <script>
+    // Umfrage-Links
+    const surveyA = "https://forms.office.com/Pages/ResponsePage.aspx?id=W4-dIImpoEa-YqkJ7wMr0faEAIBV6FtLp762TvuM4aNUQUQ1ODFFN0ZBREo4NTZHUlZYUURPRTFSNC4u";
+    const surveyB = "https://forms.office.com/Pages/ResponsePage.aspx?id=W4-dIImpoEa-YqkJ7wMr0faEAIBV6FtLp762TvuM4aNUMTM3SFVUMlM0MVRYNUVZRDhBWVdRS0QyMi4u";
+
+    // Schlüssel für die Speicherung
+    const storageKey = "bachelor_survey_group";
+
+    let target;
+
+    // Prüfen, ob die Person schon zugeteilt wurde
+    const storedGroup = localStorage.getItem(storageKey);
+
+    if (storedGroup === "A") {
+      target = surveyA;
+    } else if (storedGroup === "B") {
+      target = surveyB;
+    } else {
+      // Noch keine Zuteilung → zufällig bestimmen
+      if (Math.random() < 0.5) {
+        localStorage.setItem(storageKey, "A");
+        target = surveyA;
+      } else {
+        localStorage.setItem(storageKey, "B");
+        target = surveyB;
+      }
+    }
+
+    // Weiterleitung
+    window.location.href = target;
+  </script>
+</head>
+<body>
+  <p>Du wirst zur Umfrage weitergeleitet…</p>
+</body>
+</html>
